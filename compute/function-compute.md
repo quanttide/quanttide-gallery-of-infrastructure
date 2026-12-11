@@ -61,7 +61,7 @@ curl -s https://<域名>/<应用>/healthz
 
 | 现象 | 原因 | 处理 |
 |------|------|------|
-| 流水线推了镜像，线上代码没变 | 函数是自定义运行时 + 代码包，不吃镜像 | 改走 `update-function --code zipFile=...`；或把函数迁到镜像方式 |
+| 流水线推了镜像，线上代码没变 | 函数是自定义运行时 + 代码包，不吃镜像 | 改走 `update-function --code ossBucketName/ossObjectName`；或把函数迁到镜像方式 |
 | `update-function` 报 `400 InvalidArgument: zipFile is invalid` | CLI 把本地路径原样透传，服务端要的是 base64 | 改用 `ossBucketName` + `ossObjectName`，先把 zip 传到桶里 |
 | 传 `--code zipFile=`（空值）后线上 400、`codeSize=0` | 空值被接受，函数代码被清空 | 立刻用备份包按 OSS 字段回滚；摸语义别在生产函数上试 |
 | 更新后 `/healthz` 不通 | 包结构与旧包不一致，入口脚本或端口对不上 | 用备份包回滚，照旧包形状重装 |
