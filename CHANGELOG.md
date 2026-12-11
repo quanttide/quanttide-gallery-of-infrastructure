@@ -12,7 +12,8 @@
 ### Changed
 
 - 三篇改全称：`network/gateway.md` → `network/api-gateway.md`、`compute/fc.md` → `compute/function-compute.md`、`storage/oss.md` → `storage/object-storage.md`；README、`myst.yml` 与跨仓引用同步
-- 站点换 MyST：新增 `myst.yml`（toc 为索引 + 三篇），下线老 Jupyter Book 的 gh-pages 分支
+- 站点换 MyST：新增 `myst.yml`（toc 为索引 + 三篇）
+- 案例集站点发 GitHub Pages：新增 `.github/workflows/deploy.yml`（推送 main → `myst build --html` → `upload-pages-artifact` → `deploy-pages`），Pages 源设为 Actions（`build_type=workflow`），站址 `https://quanttide.github.io/quanttide-gallery-of-infrastructure/`
 
 ### Removed
 

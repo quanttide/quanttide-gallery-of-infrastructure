@@ -1,0 +1,57 @@
+# 发布案例集站点到 GitHub Pages：推送 main 时用 MyST 构建静态 HTML 并部署。
+# 站点源为 Actions（build_type=workflow），不把 _build 产物提交进仓库。
+# 静态托管必须用 myst build --html（产物 _build/html）；--site 出的是服务器运行时数据，托管会 404。
+
+name: Deploy Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  BASE_URL: /${{ github.event.repository.name }}
+  NODE_VERSION: '22'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build MyST & Deploy
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install MyST
+        run: npm install -g mystmd
+
+      - name: Build HTML
+        run: myst build --html
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_build/html
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
