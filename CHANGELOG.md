@@ -9,6 +9,11 @@
 - README 重写为索引：定位、与研发自动化案例集（quanttide-devops）的分界（现象写本集、修法写那边并互引）、分类标准（先归层再看对象）
 - storage/oss.md：站点存储桶下线（原 `website_bucket_retirement.md` 迁入存储层，内容不变）
 
+### Changed
+
+- 三篇改全称：`network/gateway.md` → `network/api-gateway.md`、`compute/fc.md` → `compute/function-compute.md`、`storage/oss.md` → `storage/object-storage.md`；README、`myst.yml` 与跨仓引用同步
+- 站点换 MyST：新增 `myst.yml`（toc 为索引 + 三篇），下线老 Jupyter Book 的 gh-pages 分支
+
 ### Removed
 
 - 老 Jupyter Book 骨架：`_toc.yml`、`index.md`、`1_example_chapter/`、`_config.yml` 与 `.github/workflows/jupyterbook-publish.yml`——与研发自动化案例集对齐为纯 Markdown 索引仓，站点构建随之下线

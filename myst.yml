@@ -1,0 +1,23 @@
+version: 1
+project:
+  title: 量潮基础设施案例集
+  description: 基础设施侧对象的操作经验——API 网关、函数计算、对象存储与 CDN
+  keywords: [量潮, 基础设施, API 网关, 函数计算, OSS, CDN]
+  authors:
+    - name:
+        literal: 量潮科技
+  toc:
+    - file: README.md
+    - title: 网络
+      children:
+        - file: network/api-gateway.md
+    - title: 计算
+      children:
+        - file: compute/function-compute.md
+    - title: 存储
+      children:
+        - file: storage/object-storage.md
+site:
+  template: book-theme
+  options:
+    folders: true
